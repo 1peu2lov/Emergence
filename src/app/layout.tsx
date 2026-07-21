@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Averia_Libre, Manrope } from "next/font/google";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { Header } from "@/components/layout/Header/Header";
+import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
 
 const averia = Averia_Libre({
@@ -44,11 +45,13 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Aller au contenu
         </a>
-        <Header />
-        <main id="main" className="main">
-          {children}
-        </main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main id="main" className="main">
+            {children}
+          </main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );

@@ -19,7 +19,7 @@
 
   /* Layout */
   --container-max: 1250px;
-  --header-height: clamp(5.5rem, 12vw, 9.5rem);
+  --header-height: clamp(3.5rem, 7vw, 5rem);
   --space-section: clamp(3.5rem, 8vw, 7.5rem);
   --focus-ring: 2px solid var(--color-cream);
   --focus-offset: 3px;

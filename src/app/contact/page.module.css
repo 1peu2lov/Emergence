@@ -1,0 +1,39 @@
+.page {
+  width: 100%;
+  padding-top: var(--header-height);
+  background: var(--color-surface);
+}
+
+.hero {
+  width: min(92%, 1100px);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2rem);
+}
+
+.kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-green);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-brand-script);
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 400;
+  line-height: 0.85;
+  color: var(--color-green);
+}
+
+.lead {
+  max-width: 32rem;
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  opacity: 0.8;
+}

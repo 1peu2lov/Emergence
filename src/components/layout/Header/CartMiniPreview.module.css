@@ -1,0 +1,128 @@
+.panel {
+  width: min(22rem, calc(100vw - 2rem));
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.list {
+  margin: 0;
+  padding: 0.85rem 0.85rem 0;
+  list-style: none;
+  max-height: min(50vh, 22rem);
+  overflow-y: auto;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.thumbLink {
+  display: block;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 3.5rem;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #e0e0e0;
+}
+
+.thumbImage {
+  object-fit: cover;
+}
+
+.info {
+  min-width: 0;
+}
+
+.name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.name:hover {
+  color: var(--color-green);
+}
+
+.meta {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.price {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.remove {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.15rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.remove:hover,
+.remove:focus-visible {
+  color: var(--color-wine);
+}
+
+.footer {
+  padding: 0.85rem;
+  border-top: 1px solid rgba(17, 17, 17, 0.15);
+  background: #efe9de;
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem;
+  background: var(--color-green);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.cta:hover {
+  background: var(--color-green-dark);
+}

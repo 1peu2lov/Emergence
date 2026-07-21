@@ -5,6 +5,8 @@ export type Product = {
   price: number;
   image: string;
   hoverImage?: string;
+  gallery: string[];
   shortDescription?: string;
+  description: string[];
   availableSizes?: string[];
 };

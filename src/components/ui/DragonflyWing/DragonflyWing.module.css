@@ -2,7 +2,6 @@
   display: block;
   width: 100%;
   height: auto;
-  color: var(--color-wine);
   pointer-events: none;
   user-select: none;
 }
@@ -10,10 +9,4 @@
 .mirrored {
   /* `scale` évite d’écraser un `transform` parent (positionnement) */
   scale: -1 1;
-}
-
-.outline,
-.vein,
-.membrane {
-  transition: opacity 0.3s ease;
 }

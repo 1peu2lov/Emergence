@@ -4,8 +4,8 @@ export type NavLink = {
 };
 
 export const mainNavLinks: NavLink[] = [
-  { label: "Shop", href: "/#shop" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Shop", href: "/shop" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerLinks: NavLink[] = [

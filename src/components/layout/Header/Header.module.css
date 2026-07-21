@@ -36,7 +36,7 @@
   position: relative;
   z-index: 2;
   font-family: var(--font-brand-script);
-  font-size: clamp(3.4rem, 6vw, 6.875rem);
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
   font-weight: 400;
   line-height: 1;
   color: var(--color-cream);
@@ -56,7 +56,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: clamp(1.5rem, 3vw, 3.375rem);
+  gap: clamp(1rem, 2vw, 2rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -68,7 +68,7 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.35vw, 1.5rem);
+  font-size: clamp(0.875rem, 1vw, 1.05rem);
   letter-spacing: 0.03em;
   color: var(--color-cream);
   text-decoration: none;
@@ -115,12 +115,41 @@
   color: var(--color-cream);
 }
 
+.cartItem {
+  position: relative;
+}
+
+.cartPreview {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  padding-top: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(0.25rem);
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cartItemHasItems:hover .cartPreview,
+.cartItemHasItems:focus-within .cartPreview,
+.cartPreviewOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
 .burger {
   display: none;
   position: relative;
   z-index: 2;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0;
   border: 1px solid transparent;
   background: transparent;
@@ -129,9 +158,9 @@
 
 .burgerLine {
   display: block;
-  width: 1.5rem;
-  height: 2px;
-  margin: 0.3rem auto;
+  width: 1.25rem;
+  height: 1.5px;
+  margin: 0.25rem auto;
   background: var(--color-cream);
   transition:
     transform 0.25s ease,
@@ -139,7 +168,7 @@
 }
 
 .menuOpen .burgerLine:nth-child(1) {
-  transform: translateY(0.425rem) rotate(45deg);
+  transform: translateY(0.35rem) rotate(45deg);
 }
 
 .menuOpen .burgerLine:nth-child(2) {
@@ -147,7 +176,7 @@
 }
 
 .menuOpen .burgerLine:nth-child(3) {
-  transform: translateY(-0.425rem) rotate(-45deg);
+  transform: translateY(-0.35rem) rotate(-45deg);
 }
 
 @media (max-width: 720px) {
@@ -156,12 +185,12 @@
   }
 
   .inner {
-    min-height: 5.25rem;
-    padding: 0.85rem 1.25rem;
+    min-height: 3.75rem;
+    padding: 0.5rem 1.25rem;
   }
 
   .logo {
-    font-size: clamp(2.75rem, 12vw, 3.75rem);
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
   }
 
   .burger {
@@ -196,7 +225,34 @@
 
   .link,
   .cartLink {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .cartItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 22rem);
+  }
+
+  .cartPreview {
+    position: static;
+    margin-top: 1rem;
+    width: 100%;
+    transform: none;
+  }
+
+  .cartItemHasItems:hover .cartPreview,
+  .cartItemHasItems:focus-within .cartPreview {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cartPreviewOpen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 }
 
@@ -205,7 +261,8 @@
   .link::after,
   .cartLink::after,
   .burgerLine,
-  .nav {
+  .nav,
+  .cartPreview {
     transition: none;
   }
 }

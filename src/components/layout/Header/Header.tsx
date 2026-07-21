@@ -1,18 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { CartMiniPreview } from "@/components/layout/Header/CartMiniPreview";
+import { useCart } from "@/context/CartContext";
 import { mainNavLinks } from "@/data/navigation";
 import styles from "./Header.module.css";
 
-const CART_COUNT: number = 0;
-
 export function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const { itemCount, ready } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cartPreviewOpen, setCartPreviewOpen] = useState(false);
   const menuId = useId();
+  const cartPreviewId = useId();
+  const closePreviewTimeout = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+  const cartCount = ready ? itemCount : 0;
+  const hasCartItems = cartCount > 0;
+
+  const clearClosePreviewTimeout = () => {
+    if (closePreviewTimeout.current) {
+      clearTimeout(closePreviewTimeout.current);
+      closePreviewTimeout.current = null;
+    }
+  };
+
+  const openCartPreview = () => {
+    if (!hasCartItems) return;
+    clearClosePreviewTimeout();
+    setCartPreviewOpen(true);
+  };
+
+  const scheduleCloseCartPreview = () => {
+    clearClosePreviewTimeout();
+    closePreviewTimeout.current = setTimeout(() => {
+      setCartPreviewOpen(false);
+    }, 180);
+  };
 
   useEffect(() => {
+    if (!isHome) {
+      setScrolled(false);
+      return;
+    }
+
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
     };
@@ -20,7 +56,7 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -29,14 +65,25 @@ export function Header() {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!hasCartItems) {
+      clearClosePreviewTimeout();
+      setCartPreviewOpen(false);
+    }
+  }, [hasCartItems]);
+
+  useEffect(() => {
+    return () => clearClosePreviewTimeout();
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <header
       className={[
         styles.header,
-        styles.home,
-        scrolled ? styles.scrolled : "",
+        isHome ? styles.home : "",
+        isHome && scrolled ? styles.scrolled : "",
         menuOpen ? styles.menuOpen : "",
       ]
         .filter(Boolean)
@@ -77,18 +124,76 @@ export function Header() {
                 </Link>
               </li>
             ))}
-            <li>
+            <li
+              className={[
+                styles.cartItem,
+                hasCartItems ? styles.cartItemHasItems : "",
+                cartPreviewOpen ? styles.cartItemOpen : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              onMouseEnter={openCartPreview}
+              onMouseLeave={scheduleCloseCartPreview}
+            >
               <Link
                 href="/panier"
                 className={styles.cartLink}
-                aria-label={`Panier, ${CART_COUNT} article${CART_COUNT === 1 ? "" : "s"}`}
-                onClick={closeMenu}
+                aria-label={`Panier, ${cartCount} article${cartCount === 1 ? "" : "s"}`}
+                aria-expanded={hasCartItems ? cartPreviewOpen : undefined}
+                aria-controls={hasCartItems ? cartPreviewId : undefined}
+                onFocus={openCartPreview}
+                onBlur={(event) => {
+                  const next = event.relatedTarget;
+                  if (
+                    next instanceof Node &&
+                    event.currentTarget
+                      .closest(`.${styles.cartItem}`)
+                      ?.contains(next)
+                  ) {
+                    return;
+                  }
+                  scheduleCloseCartPreview();
+                }}
+                onClick={(event) => {
+                  if (
+                    hasCartItems &&
+                    window.matchMedia("(max-width: 720px)").matches
+                  ) {
+                    if (!menuOpen) return;
+                    event.preventDefault();
+                    setCartPreviewOpen((open) => !open);
+                    return;
+                  }
+                  closeMenu();
+                }}
               >
                 Panier
                 <span className={styles.cartCount} aria-hidden>
-                  {CART_COUNT}
+                  {cartCount}
                 </span>
               </Link>
+
+              {hasCartItems ? (
+                <div
+                  id={cartPreviewId}
+                  className={[
+                    styles.cartPreview,
+                    cartPreviewOpen ? styles.cartPreviewOpen : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  onMouseEnter={openCartPreview}
+                  onMouseLeave={scheduleCloseCartPreview}
+                >
+                  <CartMiniPreview
+                    onNavigate={() => {
+                      clearClosePreviewTimeout();
+                      setCartPreviewOpen(false);
+                      closeMenu();
+                    }}
+                  />
+                </div>
+              ) : null}
             </li>
           </ul>
         </nav>

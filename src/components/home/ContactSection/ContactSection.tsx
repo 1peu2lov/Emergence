@@ -19,7 +19,15 @@ const INITIAL_STATE: FormState = {
   message: "",
 };
 
-export function ContactSection() {
+type ContactSectionProps = {
+  showTitle?: boolean;
+  id?: string;
+};
+
+export function ContactSection({
+  showTitle = true,
+  id = "contact",
+}: ContactSectionProps) {
   const [values, setValues] = useState<FormState>(INITIAL_STATE);
   const [status, setStatus] = useState<FormStatus>("idle");
 
@@ -32,16 +40,19 @@ export function ContactSection() {
   return (
     <section
       className={styles.section}
-      id="contact"
-      aria-labelledby="contact-title"
+      id={id}
+      aria-labelledby={showTitle ? "contact-title" : undefined}
+      aria-label={showTitle ? undefined : "Formulaire de contact"}
     >
       <DragonflyWing className={styles.wing} mirrored />
 
       <div className={styles.content}>
         <form className={styles.form} onSubmit={handleSubmit} noValidate={false}>
-          <h2 id="contact-title" className={styles.title}>
-            Contact
-          </h2>
+          {showTitle ? (
+            <h2 id="contact-title" className={styles.title}>
+              Contact
+            </h2>
+          ) : null}
 
           <div className={styles.field}>
             <label htmlFor="contact-name" className={styles.label}>

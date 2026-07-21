@@ -1,0 +1,141 @@
+.section {
+  width: 100%;
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+.titleBand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 16rem;
+  padding: clamp(3.5rem, 7vw, 4.5rem) 0;
+  overflow: hidden;
+}
+
+.title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-brand-script);
+  font-size: clamp(4rem, 8vw, 8.125rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-wine);
+  text-align: center;
+}
+
+.wing {
+  position: absolute;
+  top: 50%;
+  width: clamp(13.75rem, 28vw, 26.875rem);
+  color: var(--color-wine);
+  opacity: 0.95;
+  transform: translateY(-50%);
+}
+
+.wingLeft {
+  left: -2.5rem;
+}
+
+.wingRight {
+  right: -2.5rem;
+}
+
+.editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  width: min(92%, var(--container-max));
+  margin: 0 auto;
+  padding: 0 0 var(--space-section);
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.image {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  background: #dddddd;
+}
+
+.image img {
+  object-fit: cover;
+}
+
+.portrait {
+  aspect-ratio: 1 / 1.4;
+}
+
+.square {
+  aspect-ratio: 1 / 1;
+}
+
+.landscape {
+  aspect-ratio: 16 / 8;
+}
+
+.text {
+  font-size: clamp(0.875rem, 1vw, 1.0625rem);
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.text p {
+  margin: 0;
+}
+
+.text p + p {
+  margin-top: 1.5rem;
+}
+
+.topText {
+  min-height: 10rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .editorial {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    aspect-ratio: 4 / 5;
+  }
+
+  .landscape {
+    aspect-ratio: 16 / 9;
+  }
+
+  .topText {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .titleBand {
+    min-height: 13.75rem;
+    padding: 3.4rem 0;
+  }
+
+  .wing {
+    width: 16.25rem;
+  }
+
+  .wingLeft {
+    left: -8.125rem;
+  }
+
+  .wingRight {
+    right: -8.125rem;
+  }
+}

@@ -1,0 +1,2 @@
+# Placeholder — ajouter hero-video.mp4 ici
+# Chemin attendu : public/media/hero/hero-video.mp4

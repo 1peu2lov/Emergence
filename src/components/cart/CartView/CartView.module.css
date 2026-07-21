@@ -244,11 +244,30 @@
 }
 
 .checkout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.75rem;
+  box-sizing: border-box;
+  background: var(--color-green);
+  border: 2px solid var(--color-green);
+  color: var(--color-cream);
   font-family: var(--font-body);
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  text-transform: none;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.checkout:hover {
+  background: var(--color-green-dark);
+  border-color: var(--color-green-dark);
+  color: var(--color-white);
 }
 
 .continue {

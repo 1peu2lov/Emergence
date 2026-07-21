@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button/Button";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/format";
 import styles from "./CartView.module.css";
@@ -137,9 +136,9 @@ export function CartView() {
             <p className={styles.summaryNote}>
               Frais de livraison calculés à l’étape suivante.
             </p>
-            <Button type="button" variant="primary" className={styles.checkout}>
+            <Link href="/paiement" className={styles.checkout}>
               Commander
-            </Button>
+            </Link>
             <Link href="/shop" className={styles.continue}>
               Continuer vos achats
             </Link>

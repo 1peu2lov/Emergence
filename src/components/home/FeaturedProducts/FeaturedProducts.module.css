@@ -15,7 +15,12 @@
 }
 
 @media (max-width: 768px) {
+  .section {
+    padding: 1.5rem 0 var(--space-section);
+  }
+
   .grid {
     grid-template-columns: 1fr;
+    gap: 2.75rem;
   }
 }

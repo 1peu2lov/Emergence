@@ -32,8 +32,9 @@
 
 .value {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  font-weight: 400;
   line-height: 1.45;
   color: var(--color-ink);
   text-decoration: none;

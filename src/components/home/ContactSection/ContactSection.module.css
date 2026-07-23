@@ -127,9 +127,9 @@
   }
 
   .wing {
-    right: -16.25rem;
-    width: 53.125rem;
-    opacity: 0.15;
+    right: -8rem;
+    width: 22rem;
+    opacity: 0.2;
   }
 }
 
@@ -143,8 +143,8 @@
   }
 
   .wing {
-    right: -21.25rem;
-    width: 50rem;
-    opacity: 0.1;
+    right: -10rem;
+    width: 18rem;
+    opacity: 0.15;
   }
 }

@@ -11,7 +11,8 @@
   justify-content: center;
   min-height: 16rem;
   padding: clamp(3.5rem, 7vw, 4.5rem) 0;
-  margin-bottom: 64px;
+  margin-top: 100px;
+  margin-bottom: calc(64px + 100px);
   overflow: hidden;
 }
 
@@ -107,36 +108,67 @@
 @media (max-width: 900px) {
   .editorial {
     grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Les enfants des colonnes deviennent des items de la grille */
+  .col {
+    display: contents;
   }
 
   .portrait {
+    order: 1;
     aspect-ratio: 4 / 5;
   }
 
-  .landscape {
-    aspect-ratio: 16 / 9;
+  .col > .text:not(.topText) {
+    order: 2;
+  }
+
+  .square {
+    order: 3;
   }
 
   .topText {
+    order: 4;
     min-height: 0;
+  }
+
+  .landscape {
+    order: 5;
+    aspect-ratio: 16 / 9;
   }
 }
 
 @media (max-width: 768px) {
   .titleBand {
-    min-height: 13.75rem;
-    padding: 3.4rem 0;
+    min-height: 10rem;
+    padding: 2.5rem 0;
+    margin-bottom: calc(3rem + 100px);
+  }
+
+  .title {
+    font-size: clamp(3.25rem, 14vw, 4.5rem);
   }
 
   .wing {
-    width: 16.25rem;
+    width: 9.5rem;
   }
 
   .wingLeft {
-    left: -8.125rem;
+    left: -3.5rem;
   }
 
   .wingRight {
-    right: -8.125rem;
+    right: -3.5rem;
+  }
+
+  .editorial {
+    gap: 2.5rem;
+    padding-bottom: var(--space-section);
+  }
+
+  .col {
+    gap: 2rem;
   }
 }

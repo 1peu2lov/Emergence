@@ -24,7 +24,7 @@
   /* Layout */
   --container-max: 1250px;
   --header-height: clamp(3.5rem, 7vw, 5rem);
-  --space-section: clamp(3.5rem, 8vw, 7.5rem);
+  --space-section: calc(clamp(3.5rem, 8vw, 7.5rem) + 100px);
   --focus-ring: 2px solid var(--color-cream);
   --focus-offset: 3px;
 }
@@ -79,6 +79,12 @@ body {
   background: var(--color-white);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --space-section: 5.5rem;
+  }
 }
 
 img,

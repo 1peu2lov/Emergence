@@ -25,7 +25,6 @@ export default function MentionsLegalesPage() {
     <section className={styles.page}>
       <div className={styles.container}>
         <header className={styles.hero}>
-          <p className={styles.kicker}>Emergence</p>
           <h1 className={styles.title}>Mentions légales</h1>
           <p className={styles.update}>Dernière mise à jour : Avril 2026</p>
         </header>

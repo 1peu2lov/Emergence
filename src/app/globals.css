@@ -11,9 +11,13 @@
   --color-white: #ffffff;
   --color-muted: #777777;
 
-  /* Typographie — remplacer --font-brand-script dès que les fichiers .woff2 sont fournis */
-  --font-brand-script: "Edwardian Script ITC", "Edwardian Script", "Segoe Script",
+  /* Typographie */
+  /* Logo header uniquement */
+  --font-logo-script: "Edwardian Script ITC", "Edwardian Script", "Segoe Script",
     "Brush Script MT", cursive;
+  /* Titres calligraphiques */
+  --font-brand-script: "Vladimir Script", "Vladimir Script Std", "Vladimir Script LT Std",
+    "Segoe Script", "Brush Script MT", cursive;
   --font-display: var(--font-averia), "Averia Libre", Georgia, serif;
   --font-body: var(--font-manrope), Manrope, "Segoe UI", sans-serif;
 
@@ -25,6 +29,17 @@
   --focus-offset: 3px;
 }
 
+@font-face {
+  font-family: "Vladimir Script";
+  src:
+    local("Vladimir Script"),
+    local("Vladimir"),
+    url("/fonts/vladimir-script.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -32,6 +47,7 @@
 }
 
 html {
+  height: 100%;
   scroll-behavior: smooth;
 }
 
@@ -52,6 +68,10 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  min-height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.5;
@@ -70,6 +90,10 @@ video {
 
 a {
   color: inherit;
+}
+
+p {
+  font-family: var(--font-display) !important;
 }
 
 button,
@@ -113,5 +137,7 @@ textarea {
 }
 
 .main {
+  flex: 1 0 auto;
+  width: 100%;
   display: block;
 }

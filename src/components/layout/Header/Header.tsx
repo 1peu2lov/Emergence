@@ -43,6 +43,11 @@ export function Header() {
     }, 180);
   };
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setCartPreviewOpen(false);
+  };
+
   useEffect(() => {
     if (!isHome) {
       setScrolled(false);
@@ -66,6 +71,11 @@ export function Header() {
   }, [menuOpen]);
 
   useEffect(() => {
+    setMenuOpen(false);
+    setCartPreviewOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     if (!hasCartItems) {
       clearClosePreviewTimeout();
       setCartPreviewOpen(false);
@@ -73,10 +83,19 @@ export function Header() {
   }, [hasCartItems]);
 
   useEffect(() => {
-    return () => clearClosePreviewTimeout();
-  }, []);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setCartPreviewOpen(false);
+      }
+    };
 
-  const closeMenu = () => setMenuOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      clearClosePreviewTimeout();
+    };
+  }, []);
 
   return (
     <header
@@ -100,7 +119,10 @@ export function Header() {
           aria-expanded={menuOpen}
           aria-controls={menuId}
           aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => {
+            setCartPreviewOpen(false);
+            setMenuOpen((open) => !open);
+          }}
         >
           <span className={styles.burgerLine} aria-hidden />
           <span className={styles.burgerLine} aria-hidden />
@@ -154,18 +176,7 @@ export function Header() {
                   }
                   scheduleCloseCartPreview();
                 }}
-                onClick={(event) => {
-                  if (
-                    hasCartItems &&
-                    window.matchMedia("(max-width: 720px)").matches
-                  ) {
-                    if (!menuOpen) return;
-                    event.preventDefault();
-                    setCartPreviewOpen((open) => !open);
-                    return;
-                  }
-                  closeMenu();
-                }}
+                onClick={closeMenu}
               >
                 Panier
                 <span className={styles.cartCount} aria-hidden>
@@ -188,7 +199,6 @@ export function Header() {
                   <CartMiniPreview
                     onNavigate={() => {
                       clearClosePreviewTimeout();
-                      setCartPreviewOpen(false);
                       closeMenu();
                     }}
                   />

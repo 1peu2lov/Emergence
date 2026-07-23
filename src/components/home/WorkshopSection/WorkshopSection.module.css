@@ -11,6 +11,7 @@
   justify-content: center;
   min-height: 16rem;
   padding: clamp(3.5rem, 7vw, 4.5rem) 0;
+  margin-bottom: 64px;
   overflow: hidden;
 }
 

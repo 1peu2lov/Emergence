@@ -28,7 +28,6 @@ export function CartView() {
   return (
     <div className={styles.root}>
       <header className={styles.hero}>
-        <p className={styles.kicker}>Emergence</p>
         <h1 className={styles.title}>Panier</h1>
         {items.length > 0 ? (
           <p className={styles.count}>

@@ -50,7 +50,6 @@ export function CheckoutView() {
     return (
       <div className={styles.root}>
         <header className={styles.hero}>
-          <p className={styles.kicker}>Emergence</p>
           <h1 className={styles.title}>Paiement</h1>
         </header>
         <div className={styles.notice} role="status">
@@ -83,7 +82,6 @@ export function CheckoutView() {
       </nav>
 
       <header className={styles.hero}>
-        <p className={styles.kicker}>Emergence</p>
         <h1 className={styles.title}>Paiement</h1>
         <p className={styles.lead}>
           {itemCount} article{itemCount > 1 ? "s" : ""} — finalisez votre

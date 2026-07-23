@@ -17,5 +17,7 @@
 - `public/media/workshop/atelier-3.jpg`
 
 ## Polices
-Placer les fichiers définitifs dans `public/fonts/` puis les déclarer dans `src/app/globals.css`
-via `--font-brand-script` (calligraphie / manuscrite).
+- Logo header : Edwardian Script (`--font-logo-script`)
+- Titres : Vladimir Script (`--font-brand-script`)
+- Placer le webfont sous `public/fonts/vladimir-script.woff2` (déjà référencé dans `globals.css`)
+  pour un affichage fiable hors Windows.

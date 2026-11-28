@@ -4,14 +4,16 @@ import Image from "next/image";
 import { useState } from "react";
 import { AddToCart } from "@/components/shop/AddToCart/AddToCart";
 import { formatPrice } from "@/lib/format";
+import type { StockBySize } from "@/lib/inventory";
 import type { Product } from "@/types/product";
 import styles from "./ProductView.module.css";
 
 type ProductViewProps = {
   product: Product;
+  stockBySize: StockBySize;
 };
 
-export function ProductView({ product }: ProductViewProps) {
+export function ProductView({ product, stockBySize }: ProductViewProps) {
   const gallery =
     product.gallery.length > 0 ? product.gallery : [product.image];
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,7 +48,7 @@ export function ProductView({ product }: ProductViewProps) {
             </div>
           </div>
 
-          <AddToCart product={product} />
+          <AddToCart product={product} stockBySize={stockBySize} />
         </div>
       </div>
 

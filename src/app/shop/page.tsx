@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ShopPageNav } from "@/components/shop/ShopPageNav/ShopPageNav";
 import { ProductCard } from "@/components/ui/ProductCard/ProductCard";
-import { products } from "@/data/products";
+import { listProducts, type ProductRecord } from "@/lib/products";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -10,7 +10,16 @@ export const metadata: Metadata = {
     "Boutique Emergence — pièces textiles artisanales, sérigraphiées à la main.",
 };
 
-export default function ShopPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ShopPage() {
+  let products: ProductRecord[] = [];
+  try {
+    products = await listProducts();
+  } catch (error) {
+    console.error("Impossible de charger le catalogue", error);
+  }
+
   return (
     <section className={styles.page} aria-labelledby="shop-page-title">
       <div className={styles.container}>

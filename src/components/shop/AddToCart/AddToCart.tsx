@@ -1,23 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { useCart } from "@/context/CartContext";
+import type { StockBySize } from "@/lib/inventory";
 import type { Product } from "@/types/product";
 import styles from "./AddToCart.module.css";
 
 type AddToCartProps = {
   product: Product;
+  stockBySize: StockBySize;
 };
 
-export function AddToCart({ product }: AddToCartProps) {
+export function AddToCart({ product, stockBySize }: AddToCartProps) {
   const sizes = product.availableSizes ?? [];
-  const [size, setSize] = useState(sizes[0] ?? "");
+  const { addItem, items } = useCart();
+
+  const firstAvailable = useMemo(
+    () => sizes.find((value) => (stockBySize[value] ?? 0) > 0) ?? "",
+    [sizes, stockBySize],
+  );
+
+  const [size, setSize] = useState(firstAvailable);
   const [added, setAdded] = useState(false);
-  const { addItem } = useCart();
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!size && firstAvailable) {
+      setSize(firstAvailable);
+    }
+  }, [firstAvailable, size]);
+
+  const stockForSize = size ? (stockBySize[size] ?? 0) : 0;
+  const inCart =
+    items.find(
+      (item) => item.productId === product.id && item.size === size,
+    )?.quantity ?? 0;
+  const remaining = Math.max(0, stockForSize - inCart);
+  const canAdd = Boolean(size) && remaining > 0;
 
   const handleAdd = () => {
-    if (!size && sizes.length > 0) return;
+    if (!canAdd) {
+      setError(
+        remaining <= 0
+          ? "Plus de stock disponible pour cette taille."
+          : "Choisissez une taille.",
+      );
+      return;
+    }
 
     addItem({
       productId: product.id,
@@ -29,6 +59,7 @@ export function AddToCart({ product }: AddToCartProps) {
       quantity: 1,
     });
     setAdded(true);
+    setError(null);
   };
 
   return (
@@ -37,24 +68,45 @@ export function AddToCart({ product }: AddToCartProps) {
         <fieldset className={styles.sizes}>
           <legend className="sr-only">Taille</legend>
           <div className={styles.options} role="radiogroup" aria-label="Taille">
-            {sizes.map((value) => (
-              <label key={value} className={styles.option}>
-                <input
-                  type="radio"
-                  name={`size-${product.id}`}
-                  value={value}
-                  checked={size === value}
-                  onChange={() => {
-                    setSize(value);
-                    setAdded(false);
-                  }}
-                  className={styles.input}
-                />
-                <span className={styles.chip}>{value}</span>
-              </label>
-            ))}
+            {sizes.map((value) => {
+              const available = (stockBySize[value] ?? 0) > 0;
+              return (
+                <label
+                  key={value}
+                  className={[
+                    styles.option,
+                    available ? "" : styles.optionDisabled,
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                >
+                  <input
+                    type="radio"
+                    name={`size-${product.id}`}
+                    value={value}
+                    checked={size === value}
+                    disabled={!available}
+                    onChange={() => {
+                      setSize(value);
+                      setAdded(false);
+                      setError(null);
+                    }}
+                    className={styles.input}
+                  />
+                  <span className={styles.chip}>{value}</span>
+                </label>
+              );
+            })}
           </div>
         </fieldset>
+      ) : null}
+
+      {size ? (
+        <p className={styles.stockHint}>
+          {stockForSize > 0
+            ? `${stockForSize} en stock · ${remaining} restant(s) pour votre panier`
+            : "Rupture de stock"}
+        </p>
       ) : null}
 
       <Button
@@ -62,10 +114,16 @@ export function AddToCart({ product }: AddToCartProps) {
         variant="primary"
         className={styles.button}
         onClick={handleAdd}
-        disabled={!size && sizes.length > 0}
+        disabled={!canAdd}
       >
         Ajouter au panier
       </Button>
+
+      {error ? (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      ) : null}
 
       {added ? (
         <p className={styles.feedback} role="status" aria-live="polite">

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import { Averia_Libre, Manrope } from "next/font/google";
 import { Footer } from "@/components/layout/Footer/Footer";
 import { Header } from "@/components/layout/Header/Header";
@@ -40,19 +41,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${averia.variable} ${manrope.variable}`}>
-      <body>
-        <a className="skip-link" href="#main">
-          Aller au contenu
-        </a>
-        <CartProvider>
-          <Header />
-          <main id="main" className="main">
-            {children}
-          </main>
-          <Footer />
-        </CartProvider>
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="fr" className={`${averia.variable} ${manrope.variable}`}>
+        <body>
+          <a className="skip-link" href="#main">
+            Aller au contenu
+          </a>
+          <CartProvider>
+            <Header />
+            <main id="main" className="main">
+              {children}
+            </main>
+            <Footer />
+          </CartProvider>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

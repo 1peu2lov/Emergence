@@ -2,22 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductView } from "@/components/shop/ProductView/ProductView";
 import { ShopPageNav } from "@/components/shop/ShopPageNav/ShopPageNav";
-import { getProductBySlug, products } from "@/data/products";
+import { getInventoryForProduct } from "@/lib/inventory";
+import { getProductBySlug } from "@/lib/products";
 import styles from "./page.module.css";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug).catch(() => null);
 
   if (!product) {
     return { title: "Produit introuvable" };
@@ -31,13 +30,24 @@ export async function generateMetadata({
   };
 }
 
+async function loadStock(productId: string) {
+  try {
+    return await getInventoryForProduct(productId);
+  } catch (error) {
+    console.error("Impossible de charger le stock", error);
+    return {};
+  }
+}
+
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug).catch(() => null);
 
   if (!product) {
     notFound();
   }
+
+  const stockBySize = await loadStock(product.id);
 
   return (
     <section className={styles.page}>
@@ -50,7 +60,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           ]}
         />
       </div>
-      <ProductView product={product} />
+      <ProductView product={product} stockBySize={stockBySize} />
     </section>
   );
 }

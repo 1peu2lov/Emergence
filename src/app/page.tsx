@@ -2,14 +2,26 @@ import { CollectionBanner } from "@/components/home/CollectionBanner/CollectionB
 import { FeaturedProducts } from "@/components/home/FeaturedProducts/FeaturedProducts";
 import { Hero } from "@/components/home/Hero/Hero";
 import { WorkshopSection } from "@/components/home/WorkshopSection/WorkshopSection";
-import { featuredProducts } from "@/data/products";
+import {
+  getFeaturedProducts,
+  type ProductRecord,
+} from "@/lib/products";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  let featured: ProductRecord[] = [];
+  try {
+    featured = await getFeaturedProducts();
+  } catch (error) {
+    console.error("Impossible de charger les produits mis en avant", error);
+  }
+
   return (
     <>
       <Hero />
       <CollectionBanner />
-      <FeaturedProducts products={featuredProducts} />
+      <FeaturedProducts products={featured} />
       <WorkshopSection />
     </>
   );

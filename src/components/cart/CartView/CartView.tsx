@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/format";
 import styles from "./CartView.module.css";
@@ -16,6 +17,42 @@ export function CartView() {
     removeItem,
     clearCart,
   } = useCart();
+  const [stockLimits, setStockLimits] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    if (!ready || items.length === 0) return;
+
+    let cancelled = false;
+    const productIds = [...new Set(items.map((item) => item.productId))];
+
+    Promise.all(
+      productIds.map(async (productId) => {
+        const response = await fetch(
+          `/api/stock?productId=${encodeURIComponent(productId)}`,
+        );
+        if (!response.ok) return null;
+        const data = (await response.json()) as {
+          productId: string;
+          stock: Record<string, number>;
+        };
+        return data;
+      }),
+    ).then((results) => {
+      if (cancelled) return;
+      const next: Record<string, number> = {};
+      for (const result of results) {
+        if (!result) continue;
+        for (const [size, quantity] of Object.entries(result.stock)) {
+          next[`${result.productId}::${size}`] = quantity;
+        }
+      }
+      setStockLimits(next);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [items, ready]);
 
   if (!ready) {
     return (
@@ -46,84 +83,98 @@ export function CartView() {
       ) : (
         <div className={styles.layout}>
           <ul className={styles.list}>
-            {items.map((item) => (
-              <li
-                key={`${item.productId}-${item.size}`}
-                className={styles.item}
-              >
-                <Link href={`/shop/${item.slug}`} className={styles.thumbLink}>
-                  <span className={styles.thumb}>
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      sizes="120px"
-                      className={styles.thumbImage}
-                    />
-                  </span>
-                </Link>
+            {items.map((item) => {
+              const max =
+                stockLimits[`${item.productId}::${item.size}`] ??
+                Number.POSITIVE_INFINITY;
+              const atMax = item.quantity >= max;
 
-                <div className={styles.info}>
-                  <div className={styles.infoTop}>
-                    <div>
-                      <Link href={`/shop/${item.slug}`} className={styles.name}>
-                        {item.name}
-                      </Link>
-                      <p className={styles.meta}>Taille {item.size}</p>
-                    </div>
-                    <p className={styles.linePrice}>
-                      {formatPrice(item.price * item.quantity)}
-                    </p>
-                  </div>
+              return (
+                <li
+                  key={`${item.productId}-${item.size}`}
+                  className={styles.item}
+                >
+                  <Link
+                    href={`/shop/${item.slug}`}
+                    className={styles.thumbLink}
+                  >
+                    <span className={styles.thumb}>
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        fill
+                        sizes="120px"
+                        className={styles.thumbImage}
+                      />
+                    </span>
+                  </Link>
 
-                  <div className={styles.actions}>
-                    <div
-                      className={styles.qty}
-                      role="group"
-                      aria-label={`Quantité pour ${item.name} taille ${item.size}`}
-                    >
-                      <button
-                        type="button"
-                        className={styles.qtyBtn}
-                        aria-label="Diminuer la quantité"
-                        onClick={() =>
-                          updateQuantity(
-                            item.productId,
-                            item.size,
-                            item.quantity - 1,
-                          )
-                        }
-                      >
-                        −
-                      </button>
-                      <span className={styles.qtyValue}>{item.quantity}</span>
-                      <button
-                        type="button"
-                        className={styles.qtyBtn}
-                        aria-label="Augmenter la quantité"
-                        onClick={() =>
-                          updateQuantity(
-                            item.productId,
-                            item.size,
-                            item.quantity + 1,
-                          )
-                        }
-                      >
-                        +
-                      </button>
+                  <div className={styles.info}>
+                    <div className={styles.infoTop}>
+                      <div>
+                        <Link
+                          href={`/shop/${item.slug}`}
+                          className={styles.name}
+                        >
+                          {item.name}
+                        </Link>
+                        <p className={styles.meta}>Taille {item.size}</p>
+                      </div>
+                      <p className={styles.linePrice}>
+                        {formatPrice(item.price * item.quantity)}
+                      </p>
                     </div>
 
-                    <button
-                      type="button"
-                      className={styles.remove}
-                      onClick={() => removeItem(item.productId, item.size)}
-                    >
-                      Retirer
-                    </button>
+                    <div className={styles.actions}>
+                      <div
+                        className={styles.qty}
+                        role="group"
+                        aria-label={`Quantité pour ${item.name} taille ${item.size}`}
+                      >
+                        <button
+                          type="button"
+                          className={styles.qtyBtn}
+                          aria-label="Diminuer la quantité"
+                          onClick={() =>
+                            updateQuantity(
+                              item.productId,
+                              item.size,
+                              item.quantity - 1,
+                            )
+                          }
+                        >
+                          −
+                        </button>
+                        <span className={styles.qtyValue}>{item.quantity}</span>
+                        <button
+                          type="button"
+                          className={styles.qtyBtn}
+                          aria-label="Augmenter la quantité"
+                          disabled={atMax}
+                          onClick={() =>
+                            updateQuantity(
+                              item.productId,
+                              item.size,
+                              Math.min(item.quantity + 1, max),
+                            )
+                          }
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        className={styles.remove}
+                        onClick={() => removeItem(item.productId, item.size)}
+                      >
+                        Retirer
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
 
           <aside className={styles.summary} aria-label="Récapitulatif">

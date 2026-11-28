@@ -1,0 +1,24 @@
+.page {
+  width: min(92%, 28rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5rem) 0;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 400;
+  color: var(--color-wine);
+}
+
+.lead {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-body);
+  color: var(--color-muted);
+}
+
+.clerk {
+  display: flex;
+  justify-content: center;
+}

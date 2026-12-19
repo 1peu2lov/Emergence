@@ -62,6 +62,30 @@ export async function updateInventoryQuantity(
   `;
 }
 
+/** Atomically decrement stock; returns false if not enough quantity. */
+export async function decrementInventoryIfAvailable(
+  productId: string,
+  size: string,
+  quantity: number,
+): Promise<boolean> {
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    throw new Error("La quantité à décrémenter doit être un entier > 0");
+  }
+
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE inventory
+    SET
+      quantity = quantity - ${quantity},
+      updated_at = NOW()
+    WHERE product_id = ${productId}
+      AND size = ${size}
+      AND quantity >= ${quantity}
+    RETURNING product_id
+  `;
+  return rows.length > 0;
+}
+
 /** Ensure inventory rows exist for each size; remove rows for sizes no longer offered. */
 export async function syncInventorySizes(
   productId: string,

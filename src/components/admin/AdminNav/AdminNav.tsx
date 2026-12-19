@@ -7,7 +7,7 @@ import { adminPath } from "@/lib/admin-path";
 import styles from "./AdminNav.module.css";
 
 type AdminNavProps = {
-  current: "dashboard" | "products" | "stock";
+  current: "dashboard" | "products" | "stock" | "orders";
 };
 
 export function AdminNav({ current }: AdminNavProps) {
@@ -31,6 +31,12 @@ export function AdminNav({ current }: AdminNavProps) {
           className={current === "stock" ? styles.active : undefined}
         >
           Stock
+        </Link>
+        <Link
+          href={adminPath("/orders")}
+          className={current === "orders" ? styles.active : undefined}
+        >
+          Commandes
         </Link>
       </nav>
       <SignOutButton redirectUrl={adminPath("/login")}>

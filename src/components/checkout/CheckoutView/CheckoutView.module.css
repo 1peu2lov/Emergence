@@ -353,6 +353,21 @@
   font-weight: 600;
 }
 
+.summaryNote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.45;
+}
+
+.error {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-wine);
+  font-size: 0.95rem;
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;

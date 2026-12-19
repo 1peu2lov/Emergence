@@ -4,7 +4,7 @@ import { CheckoutView } from "@/components/checkout/CheckoutView/CheckoutView";
 export const metadata: Metadata = {
   title: "Paiement",
   description:
-    "Finalisez votre commande Emergence — paiement sécurisé (Stripe à venir).",
+    "Finalisez votre commande Emergence — paiement sécurisé via Stripe.",
 };
 
 export default function PaiementPage() {

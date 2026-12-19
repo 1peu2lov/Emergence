@@ -184,7 +184,7 @@ export function CartView() {
               <strong>{formatPrice(subtotal)}</strong>
             </div>
             <p className={styles.summaryNote}>
-              Frais de livraison calculés à l’étape suivante.
+              Livraison indiquée à l’étape paiement (forfait ou offerte).
             </p>
             <Link href="/paiement" className={styles.checkout}>
               Commander

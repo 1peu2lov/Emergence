@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AdminNav } from "@/components/admin/AdminNav/AdminNav";
 import { adminPath } from "@/lib/admin-path";
 import { getAllInventory } from "@/lib/inventory";
+import { listOrders } from "@/lib/orders";
 import { listProducts } from "@/lib/products";
 import { requireAdminPage } from "@/lib/require-admin-page";
 import styles from "./page.module.css";
@@ -17,19 +18,21 @@ export const dynamic = "force-dynamic";
 export default async function AdminDashboardPage() {
   await requireAdminPage();
 
-  const [products, inventory] = await Promise.all([
+  const [products, inventory, orders] = await Promise.all([
     listProducts(),
     getAllInventory(),
+    listOrders(100),
   ]);
 
   const totalStock = inventory.reduce((sum, row) => sum + row.quantity, 0);
+  const paidOrders = orders.filter((order) => order.status === "paid").length;
 
   return (
     <section className={styles.page}>
       <AdminNav current="dashboard" />
       <h1 className={styles.title}>Admin Emergence</h1>
       <p className={styles.lead}>
-        Gérez le catalogue, les images et le stock.
+        Gérez le catalogue, le stock et les commandes Stripe.
       </p>
 
       <div className={styles.cards}>
@@ -46,6 +49,14 @@ export default async function AdminDashboardPage() {
             {totalStock} pièce{totalStock > 1 ? "s" : ""} en stock
           </p>
           <span>Ajuster les quantités →</span>
+        </Link>
+        <Link href={adminPath("/orders")} className={styles.card}>
+          <h2>Commandes</h2>
+          <p>
+            {paidOrders} payée{paidOrders > 1 ? "s" : ""} · {orders.length}{" "}
+            au total
+          </p>
+          <span>Voir les paiements →</span>
         </Link>
       </div>
     </section>

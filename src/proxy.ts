@@ -26,9 +26,11 @@ export default clerkMiddleware(async (auth, request) => {
 
   const isSecretAdmin =
     pathname === `/${adminBase}` || pathname.startsWith(`/${adminBase}/`);
-  const isPublicAdminAuth =
-    pathname === `/${adminBase}/login` ||
-    pathname === `/${adminBase}/sign-up`;
+  const isPublicAdminAuth = pathname === `/${adminBase}/login`;
+
+  if (pathname === `/${adminBase}/sign-up`) {
+    return new NextResponse(null, { status: 404 });
+  }
 
   if (isSecretAdmin && !isPublicAdminAuth) {
     await auth.protect({

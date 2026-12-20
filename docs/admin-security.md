@@ -4,7 +4,7 @@
 
 1. URL secrète : `https://<domaine>/${NEXT_PUBLIC_ADMIN_BASE_PATH}`  
    Exemple local : `http://localhost:3000/gestion-hwjvy4dnpqe9ck0z`
-2. Connexion **Clerk** (e-mail / magic link).
+2. Connexion **Clerk** (e-mail / magic link). Les inscriptions publiques sont fermées : l’allowlist Clerk n’autorise que les e-mails admin, et un nouveau compte se crée uniquement depuis le dashboard Clerk.
 3. Allowlist : seuls les e-mails listés dans `ADMIN_EMAIL` (séparés par des virgules) sont acceptés.
 4. Activez la **2FA** sur votre compte dans le [dashboard Clerk](https://dashboard.clerk.com).
 5. `/admin` en direct renvoie **404** (le chemin interne n’est pas exposé).
@@ -20,7 +20,7 @@ npx vercel integration add clerk --name emergence-clerk --billing-plan hobby_202
 npx vercel env pull .env.local --yes
 ```
 
-3. Dashboard Clerk : désactiver le sign-up public (ou invite-only), activer e-mail code / magic link, activer la **2FA** sur votre utilisateur.
+3. Dashboard Clerk : allowlist activée avec les e-mails de `ADMIN_EMAIL` (inscriptions publiques fermées), e-mail code / magic link, **2FA** sur chaque compte admin. Pour passer en invite-only : **User & authentication → Access mode → Invite-only**.
 4. Mettre `ADMIN_EMAIL` sur les e-mails admin réels, séparés par des virgules (ex. `admin@example.com,client@example.com`).
 
 ## Firewall Vercel (recommandé)
@@ -48,7 +48,7 @@ Sans Firewall, Clerk limite déjà le brute-force sur le login ; la règle Firew
 
 - [ ] `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` + `CLERK_SECRET_KEY` en Production
 - [ ] `NEXT_PUBLIC_ADMIN_BASE_PATH` / `ADMIN_BASE_PATH` / `ADMIN_EMAIL` en Production
-- [ ] Sign-up public désactivé (ou invite-only) dans Clerk
+- [ ] Sign-up public désactivé dans Clerk (allowlist des e-mails admin, ou invite-only)
 - [ ] 2FA activée sur le compte admin
 - [ ] Bookmark privé de l’URL secrète (pas dans le footer / nav)
 - [ ] Règle Firewall rate-limit créée

@@ -29,7 +29,13 @@ export default async function AdminLoginPage() {
           routing="hash"
           forceRedirectUrl={adminPath()}
           fallbackRedirectUrl={adminPath()}
-          signUpUrl={adminPath("/sign-up")}
+          withSignUp={false}
+          transferable={false}
+          appearance={{
+            elements: {
+              footerAction: { display: "none" },
+            },
+          }}
         />
       </div>
     </section>

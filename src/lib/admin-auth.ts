@@ -1,11 +1,16 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 
-function getAllowedAdminEmail() {
-  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  if (!email) {
+function getAllowedAdminEmails() {
+  const emails = (process.env.ADMIN_EMAIL ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+
+  if (emails.length === 0) {
     throw new Error("ADMIN_EMAIL is not set");
   }
-  return email;
+
+  return emails;
 }
 
 export async function isAdminAuthenticated(): Promise<boolean> {
@@ -17,7 +22,7 @@ export async function isAdminAuthenticated(): Promise<boolean> {
     const email = user?.primaryEmailAddress?.emailAddress?.toLowerCase();
     if (!email) return false;
 
-    return email === getAllowedAdminEmail();
+    return getAllowedAdminEmails().includes(email);
   } catch {
     return false;
   }

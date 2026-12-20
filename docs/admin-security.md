@@ -5,7 +5,7 @@
 1. URL secrète : `https://<domaine>/${NEXT_PUBLIC_ADMIN_BASE_PATH}`  
    Exemple local : `http://localhost:3000/gestion-hwjvy4dnpqe9ck0z`
 2. Connexion **Clerk** (e-mail / magic link).
-3. Allowlist : seul `ADMIN_EMAIL` est accepté.
+3. Allowlist : seuls les e-mails listés dans `ADMIN_EMAIL` (séparés par des virgules) sont acceptés.
 4. Activez la **2FA** sur votre compte dans le [dashboard Clerk](https://dashboard.clerk.com).
 5. `/admin` en direct renvoie **404** (le chemin interne n’est pas exposé).
 
@@ -21,7 +21,7 @@ npx vercel env pull .env.local --yes
 ```
 
 3. Dashboard Clerk : désactiver le sign-up public (ou invite-only), activer e-mail code / magic link, activer la **2FA** sur votre utilisateur.
-4. Mettre `ADMIN_EMAIL` sur **votre** e-mail réel (actuellement `contact@emergencewear.com` en placeholder).
+4. Mettre `ADMIN_EMAIL` sur les e-mails admin réels, séparés par des virgules (ex. `admin@example.com,client@example.com`).
 
 ## Firewall Vercel (recommandé)
 

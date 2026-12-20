@@ -21,7 +21,7 @@ export default async function AdminSignUpPage() {
     <section className={styles.page}>
       <h1 className={styles.title}>Admin Emergence</h1>
       <p className={styles.lead}>
-        Créez le compte Clerk admin avec l’e-mail autorisé (`ADMIN_EMAIL`),
+        Créez le compte Clerk admin avec un e-mail autorisé,
         puis connectez-vous.
       </p>
       <div className={styles.clerk}>

@@ -11,7 +11,7 @@ export default function AdminForbiddenPage() {
       <h1 className={styles.title}>Accès refusé</h1>
       <p className={styles.lead}>
         Ce compte Clerk n’est pas autorisé à administrer Emergence.
-        Déconnectez-vous et utilisez l’e-mail admin configuré (`ADMIN_EMAIL`).
+        Déconnectez-vous et utilisez un e-mail admin autorisé.
       </p>
       <SignOutButton redirectUrl={adminPath("/login")}>
         <Button type="button" variant="primary">
